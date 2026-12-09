@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/blinky-renode.log True
 
 $name?="max32675evkit"
-$bin?=@https://zephyr-dashboard.renode.io/zephyr/decee24b4fbc5aa221194cde98bb183639840de8/max32675evkit/blinky/blinky.elf
+$bin?=@https://zephyr-dashboard.renode.io/zephyr/fbe7a22abedfb04820714736a8038bb6af8c9751/max32675evkit/blinky/blinky.elf
 $repl?=$ORIGIN/blinky.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/decee24b4fbc5aa221194cde98bb183639840de8/48220ab50dc62605ceabef40120d82c86d2f0715/max32675evkit/blinky/blinky.repl
+machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/fbe7a22abedfb04820714736a8038bb6af8c9751/e54aa9c54660066a4f79d3027e86e3c018e4659c/max32675evkit/blinky/blinky.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 

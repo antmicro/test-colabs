@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="chromebook_bob--rockchip-rk3399-gru-bob"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/6487c50b8a40f2668ab98a892b9300ad5c181f38/chromebook_bob--rockchip-rk3399-gru-bob/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/chromebook_bob--rockchip-rk3399-gru-bob/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/6487c50b8a40f2668ab98a892b9300ad5c181f38/8e500459aeb089ca3f538ebc640676bbdcc19e44/chromebook_bob--rockchip-rk3399-gru-bob/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/chromebook_bob--rockchip-rk3399-gru-bob/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 

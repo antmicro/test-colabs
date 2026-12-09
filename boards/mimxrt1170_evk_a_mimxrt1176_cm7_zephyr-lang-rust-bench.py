@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/zephyr-lang-rust-bench-renode.log True
 
 $name?="mimxrt1170_evk_a_mimxrt1176_cm7"
-$bin?=@https://zephyr-dashboard.renode.io/zephyr/29d3d75b7ef638a5323815fa94f78af54c96d1a5/mimxrt1170_evk_a_mimxrt1176_cm7/zephyr-lang-rust-bench/zephyr-lang-rust-bench.elf
+$bin?=@https://zephyr-dashboard.renode.io/zephyr/fbe7a22abedfb04820714736a8038bb6af8c9751/mimxrt1170_evk_a_mimxrt1176_cm7/zephyr-lang-rust-bench/zephyr-lang-rust-bench.elf
 $repl?=$ORIGIN/zephyr-lang-rust-bench.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/29d3d75b7ef638a5323815fa94f78af54c96d1a5/fa0dba5a67963a6fbb9125a82a3b376616630ddb/mimxrt1170_evk_a_mimxrt1176_cm7/zephyr-lang-rust-bench/zephyr-lang-rust-bench.repl
+machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/fbe7a22abedfb04820714736a8038bb6af8c9751/e54aa9c54660066a4f79d3027e86e3c018e4659c/mimxrt1170_evk_a_mimxrt1176_cm7/zephyr-lang-rust-bench/zephyr-lang-rust-bench.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 

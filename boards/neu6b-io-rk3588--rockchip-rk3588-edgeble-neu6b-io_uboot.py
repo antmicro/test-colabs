@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="neu6b-io-rk3588--rockchip-rk3588-edgeble-neu6b-io"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/6487c50b8a40f2668ab98a892b9300ad5c181f38/neu6b-io-rk3588--rockchip-rk3588-edgeble-neu6b-io/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/neu6b-io-rk3588--rockchip-rk3588-edgeble-neu6b-io/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/6487c50b8a40f2668ab98a892b9300ad5c181f38/8e500459aeb089ca3f538ebc640676bbdcc19e44/neu6b-io-rk3588--rockchip-rk3588-edgeble-neu6b-io/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/neu6b-io-rk3588--rockchip-rk3588-edgeble-neu6b-io/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 

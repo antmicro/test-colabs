@@ -25,7 +25,7 @@ from renode_run import get_default_renode_path
 from renode_run.utils import RenodeVariant
 
 os.environ['PYRENODE_RUNTIME'] = 'coreclr'
-os.environ['PYRENODE_BIN'] = get_default_renode_path(variant=RenodeVariant.DOTNET_PORTABLE)
+os.environ['PYRENODE_PATH'] = str(get_default_renode_path(variant=RenodeVariant.DOTNET_PORTABLE))
 
 from pyrenode3.wrappers import Emulation, Monitor, TerminalTester, LEDTester
 from Antmicro.Renode.Peripherals.UART import UARTBackend
@@ -45,19 +45,23 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/philosophers-renode.log True
 
 $name?="arduino_nicla_vision_stm32h747xx_m7"
-$bin?=@https://zephyr-dashboard.renode.io/zephyr/2f2eaf7b6f7fcdae72031da50567e7ae81cb0264/arduino_nicla_vision_stm32h747xx_m7/philosophers/philosophers.elf
+$bin?=@https://zephyr-dashboard.renode.io/zephyr/fbe7a22abedfb04820714736a8038bb6af8c9751/arduino_nicla_vision_stm32h747xx_m7/philosophers/philosophers.elf
 $repl?=$ORIGIN/philosophers.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/2f2eaf7b6f7fcdae72031da50567e7ae81cb0264/08e83a23c4e0976dde65c502d15c8c965105c943/arduino_nicla_vision_stm32h747xx_m7/philosophers/philosophers.repl
+machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/fbe7a22abedfb04820714736a8038bb6af8c9751/e54aa9c54660066a4f79d3027e86e3c018e4659c/arduino_nicla_vision_stm32h747xx_m7/philosophers/philosophers.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
+machine LoadPlatformDescription @https://zephyr-dashboard.renode.io/zephyr_sim/fbe7a22abedfb04820714736a8038bb6af8c9751/e54aa9c54660066a4f79d3027e86e3c018e4659c/arduino_nicla_vision_stm32h747xx_m7/philosophers/philosophers.repl
+machine EnableProfiler $ORIGIN/metrics.dump
+boardcdcacmuart Register usbotghs 0
 
-showAnalyzer lpuart1
 
-lpuart1 RecordToAsciinema $ORIGIN/philosophers-asciinema
+showAnalyzer boardcdcacmuart
+
+boardcdcacmuart RecordToAsciinema $ORIGIN/philosophers-asciinema
 set osPanicHook
 """
 self.ErrorLog("OS Panicked")
@@ -67,10 +71,10 @@ cpu0 AddSymbolHook "z_fatal_error" $osPanicHook
 
 macro reset
 """
-    sysbus LoadELF $bin
+    sysbus LoadELF $bin 
     cpu0 VectorTableOffset `sysbus GetSymbolAddress "_vector_table"`
     cpu0 EnableZephyrMode
-    cpu0 EnableProfilerCollapsedStack $ORIGIN/philosophers-profile true 62914560 maximumNestedContexts=10
+    cpu0 EnableProfilerCollapsedStack $ORIGIN/philosophers-profile false 62914560 maximumNestedContexts=10
 """
 
 runMacro $reset
@@ -81,7 +85,7 @@ runMacro $reset
 # %%
 monitor.execute_script(currentDirectory + "/script.resc")
 machine = emulation.get_mach("arduino_nicla_vision_stm32h747xx_m7")
-terminalTester = TerminalTester(machine.sysbus.lpuart1, 10)
+terminalTester = TerminalTester(machine.sysbus.boardcdcacmuart, 10)
 
 terminalTester.WaitFor(String("Philosopher 0.*THINKING"), treatAsRegex=True, pauseEmulation=True)
 terminalTester.WaitFor(String("Philosopher 0.*HOLDING"), treatAsRegex=True, pauseEmulation=True)

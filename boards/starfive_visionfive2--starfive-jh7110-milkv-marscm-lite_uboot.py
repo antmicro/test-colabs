@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="starfive_visionfive2--starfive-jh7110-milkv-marscm-lite"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/6487c50b8a40f2668ab98a892b9300ad5c181f38/starfive_visionfive2--starfive-jh7110-milkv-marscm-lite/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/starfive_visionfive2--starfive-jh7110-milkv-marscm-lite/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/6487c50b8a40f2668ab98a892b9300ad5c181f38/8e500459aeb089ca3f538ebc640676bbdcc19e44/starfive_visionfive2--starfive-jh7110-milkv-marscm-lite/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/starfive_visionfive2--starfive-jh7110-milkv-marscm-lite/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
@@ -80,17 +80,17 @@ macro reset
     sysbus LoadBinary @https://u-boot-dashboard.renode.io/uboot/6a0db9ee030f634731b792d864fc7a9df6cc6b80/microchip_mpfs_icicle--microchip-mpfs-icicle-kit/uboot/fw_dynamic.bin 0x80000000
     cpu0 PC 0x80000000
 
-    cpu0 SetRegister "A0" 0x1                           # hart number
-    cpu0 SetRegister "A1" 0x00000000402a9e40                # fdt location
-    cpu0 SetRegister "A2" 0x80100000                    # struct fw_dynamic_info address
+    cpu0 SetRegister "A0" 0x1                  # hart number
+    cpu0 SetRegister "A1" 0x00000000402a9030                # fdt location
+    cpu0 SetRegister "A2" 0x80100000           # struct fw_dynamic_info address
 
     # struct fw_dynamic_info
-    sysbus WriteQuadWord 0x80100000 0x4942534f          # magic
-    sysbus WriteQuadWord 0x80100008 0x2                 # version
-    sysbus WriteQuadWord 0x80100010 0x40200000    # next_addr
-    sysbus WriteQuadWord 0x80100018 0x1                 # next_mode
-    sysbus WriteQuadWord 0x80100020 0x0                 # options
-    sysbus WriteQuadWord 0x80100028 0x1                 # boot hart
+    sysbus WriteQuadWord 0x80100000 0x4942534f      # magic
+    sysbus WriteQuadWord 0x80100008 0x2      # version
+    sysbus WriteQuadWord 0x80100010 0x40200000      # next_addr
+    sysbus WriteQuadWord 0x80100018 0x1      # next_mode (S)
+    sysbus WriteQuadWord 0x80100020 0x0      # options
+    sysbus WriteQuadWord 0x80100028 0x1      # boot hart
 """
 
 runMacro $reset
