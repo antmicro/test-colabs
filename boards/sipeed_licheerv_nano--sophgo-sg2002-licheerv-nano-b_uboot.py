@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/496cb67596cf83a0c75a9ccf138c6fb4069c730f/c2fc9fb147b528bf507dbee91f4223c78649934c/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
@@ -71,7 +71,7 @@ macro reset
 """
     sysbus LoadELF $bin 
     cpu0 EnableUbootMode
-    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/fw_dynamic.bin 0x80000000
+    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/sipeed_licheerv_nano--sophgo-sg2002-licheerv-nano-b/uboot/fw_dynamic.bin 0x80000000
     cpu0 PC 0x80000000
 
     cpu0 SetRegister "A0" 0x1                  # hart number

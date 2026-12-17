@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/496cb67596cf83a0c75a9ccf138c6fb4069c730f/c2fc9fb147b528bf507dbee91f4223c78649934c/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
@@ -71,7 +71,7 @@ macro reset
 """
     sysbus LoadELF $bin 
     cpu0 EnableUbootMode
-    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.dtb 0x8fca3618
+    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/tqma6ullxl_mba6ul_qspi--nxp-imx-imx6ull-tqma6ull2l-mba6ulx/uboot/uboot.dtb 0x8fca3618
 """
 
 runMacro $reset

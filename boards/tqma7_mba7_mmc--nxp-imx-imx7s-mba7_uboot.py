@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="tqma7_mba7_mmc--nxp-imx-imx7s-mba7"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/496cb67596cf83a0c75a9ccf138c6fb4069c730f/c2fc9fb147b528bf507dbee91f4223c78649934c/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
@@ -71,7 +71,7 @@ macro reset
 """
     sysbus LoadELF $bin 
     cpu0 EnableUbootMode
-    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.dtb 0x87890f18
+    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/tqma7_mba7_mmc--nxp-imx-imx7s-mba7/uboot/uboot.dtb 0x87890f18
 """
 
 runMacro $reset

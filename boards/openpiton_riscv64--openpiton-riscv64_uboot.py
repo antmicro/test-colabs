@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="openpiton_riscv64--openpiton-riscv64"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/openpiton_riscv64--openpiton-riscv64/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/openpiton_riscv64--openpiton-riscv64/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/openpiton_riscv64--openpiton-riscv64/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/496cb67596cf83a0c75a9ccf138c6fb4069c730f/c2fc9fb147b528bf507dbee91f4223c78649934c/openpiton_riscv64--openpiton-riscv64/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
@@ -73,7 +73,7 @@ macro reset
     cpu0 EnableUbootMode
     cpu1 EnableUbootMode
     cpu1 IsHalted true
-    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/openpiton_riscv64--openpiton-riscv64/uboot/fw_dynamic.bin 0x80000000
+    sysbus LoadBinary @https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/openpiton_riscv64--openpiton-riscv64/uboot/fw_dynamic.bin 0x80000000
     cpu0 PC 0x80000000
 
     cpu0 SetRegister "A0" 0x1                  # hart number

@@ -45,13 +45,13 @@ emulation.BackendManager.SetPreferredAnalyzer(UARTBackend, LoggingUartAnalyzer)
 logFile $ORIGIN/uboot-renode.log True
 
 $name?="hyundai_a7hd--allwinner-sun4i-a10-hyundai-a7hd"
-$bin?=@https://zephyr-dashboard.renode.io/uboot/3257d2b37be49c8570b31c0f56adfef15671f76b/hyundai_a7hd--allwinner-sun4i-a10-hyundai-a7hd/uboot/uboot.elf
+$bin?=@https://zephyr-dashboard.renode.io/uboot/496cb67596cf83a0c75a9ccf138c6fb4069c730f/hyundai_a7hd--allwinner-sun4i-a10-hyundai-a7hd/uboot/uboot.elf
 $repl?=$ORIGIN/uboot.repl
 
 using sysbus
 mach create $name
 
-machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/3257d2b37be49c8570b31c0f56adfef15671f76b/c2fc9fb147b528bf507dbee91f4223c78649934c/hyundai_a7hd--allwinner-sun4i-a10-hyundai-a7hd/uboot/uboot.repl
+machine LoadPlatformDescription @https://u-boot-dashboard.renode.io/uboot_sim/496cb67596cf83a0c75a9ccf138c6fb4069c730f/c2fc9fb147b528bf507dbee91f4223c78649934c/hyundai_a7hd--allwinner-sun4i-a10-hyundai-a7hd/uboot/uboot.repl
 machine EnableProfiler $ORIGIN/metrics.dump
 
 
